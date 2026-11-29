@@ -1,0 +1,29 @@
+RAAMATTU – ALKUTEKSTIT · VERSIO 5
+
+GitHub Pages -julkaisu:
+1. Pura ZIP.
+2. Lataa KAIKKI tämän kansion tiedostot GitHub-repositorion juureen.
+3. Varmista, että index.html, sw.js, manifest.webmanifest, icon-192.png ja icon-512.png ovat juuritasolla.
+4. GitHubissa Settings -> Pages -> Deploy from a branch -> main -> /(root) -> Save.
+5. Avaa GitHub Pages -osoite iPhonen Safarissa ja valitse Jaa -> Lisää Koti-valikkoon.
+
+Uudet ominaisuudet:
+- Turkoosi ja tumma väripaletti, hillityt kultaiset yksityiskohdat.
+- Raamatun kirjat ja luvut painikevalikoina.
+- Päivän sana: 365 päivän tasaisesti koko Raamatusta poimiva lukukalenteri.
+- Espanjankielinen Reina-Valera 1909 haetaan EvanBible-palvelun JSON-lähteestä ja voidaan tallentaa IndexedDB:hen offline-käyttöön.
+- Offline-painike yrittää tallentaa suomen, espanjan, heprean, kreikan ja KJV-aineiston.
+
+HUOMIOITAVAA:
+- Espanjan RV1909-aineisto haetaan ensimmäisellä kerralla EvanBible-palvelusta. Jos lähdepalvelu tai selaimen CORS-asetukset estävät latauksen, espanjan aineisto ei lataudu. Tarkista sovelluksen Asetukset / Offline -osio.
+- Päivän sana -kalenteri valitsee 365 jaetta tasaisesti koko suomenkielisestä tekstistä. Se on lukusuunnitelma, ei toimituksellinen hartauskirja. Pohdintakysymys on yleinen, ei jakeelle annettu oppiselitys.
+- Automaattinen klo 07.00 push-ilmoitus EI ole vielä käytössä. iOS:n push-ilmoitus vaatii kotinäyttöön asennetun PWA:n lisäksi push-palvelimen, joka lähettää ajastetut viestit. Pelkkä staattinen GitHub Pages ei pysty lähettämään niitä. Sovelluksen Päivän sana -osiossa tämä kerrotaan käyttäjälle.
+- Alkutekstien ja suomennoksen jakeistus voi erota. Sovellus ei saa väittää jakeita rinnakkaisiksi silloin, kun lukumäärät eroavat.
+
+
+VERSIO 5 – LISÄYKSET
+- Alkutekstin jokainen sana on napautettava; sanatutkimus hakee jakeen alkukielen sanatiedot ScriptureCode-palvelusta. Myös käännöstekstin sanan napautus avaa saman jakeen alkukielen sanaluettelon; käännöksen ja alkukielen sanavastaavuus ei ole yksi yhteen.
+- Tutkimispaneeli pysyy työpöydällä vierityksessä mukana ja puhelimessa avautuu alareunan kiinnitetystä painikkeesta.
+- KJV-valinta lataa englanninkielisen tekstin verkkolähteestä.
+- KR92 ja Uuden maailman käännös avautuvat oikeudenhaltijoiden verkkopalveluissa; niitä ei ole kopioitu pakettiin.
+- JavaScriptin syntaksitarkistus (node --check) ja ZIP-eheystarkistus läpäisty. iPhone-laitetestiä ja ulkoisten API-lähteiden selaintestiä ei ole tehty.

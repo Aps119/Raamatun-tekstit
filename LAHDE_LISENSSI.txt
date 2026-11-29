@@ -1,0 +1,9 @@
+RAAMATTU – ALKUTEKSTIT / VERSIO 4
+
+Suomi: Pyhä Raamattu 1933/38, upotettu JSON-aineisto.
+Heprea: Westminster Leningrad Codex (WLC), lähdeosoite thiagobodruk/bible JSON.
+Kreikka: Textus Receptus 1894 (grc_grctr), lähdeosoite thiagobodruk/bible JSON.
+Espanja: Reina-Valera 1909 (RV1909), julkinen aineisto. Lähde EvanBible, lataus JSON: https://www.evanbible.com/descargar.php?f=json&v=rv1909
+EvanBible ilmoittaa RV1909-aineiston julkiseksi aineistoksi. Lähde- ja lisenssitiedot ovat myös sovelluksen Asetukset-osiossa.
+
+Tämä sovellus on itsenäinen tutkimus- ja lukutyökalu, ei virallinen raamatunkäännöksen julkaisu. Tekstien numerointi voi poiketa lähteiden välillä. Tarkista kriittiset lukutavat alkuperäisistä editioista.

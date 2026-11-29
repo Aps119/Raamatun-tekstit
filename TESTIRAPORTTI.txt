@@ -1,0 +1,17 @@
+VERSIO 5 – STAATTINEN TARKISTUS
+- Suomenkielinen JSON: 66 kirjaa, 1 189 lukua, 31 149 jaetta (tarkistettu upotetusta JSON-aineistosta).
+- JavaScript: node --check läpäisty.
+- ZIP: rakennetaan ja tarkistetaan eheys.
+- Kirja- ja lukupainikevalikot lisätty.
+- Päivän sana -näkymä ja 365 päivän päiväindeksi lisätty.
+- RV1909: sovellus hakee EvanBible-palvelun julkisen JSON-latausosoitteen. Varsinaista selaimen CORS-latausta ei voitu tässä ympäristössä suorittaa; testaa ensimmäisellä käyttökerralla.
+- Heprean ja kreikan verkkolähteitä ei tässä testissä haettu, eikä iPhone-laitetestiä tehty.
+- Push-ilmoitusten lähetyspalvelinta ei ole toteutettu; 07.00 automaatti-ilmoitus vaatii erillisen palvelinratkaisun.
+
+
+VERSIO 5 - TARKISTUS
+- JavaScriptin syntaksi: node --check läpäisty.
+- ZIP: unzip -t läpäisty.
+- Sanatutkimuksen API ja KJV-aineiston lataus vaativat verkkoyhteyden; ulkoisten palvelujen todellista selaintestiä ei ole tehty.
+- KR92 ja Uuden maailman käännös avataan oikeudenhaltijoiden verkkopalveluissa, eikä niiden tekstiä ole sisällytetty ZIP-pakettiin.
+- iPhone/Safari-laitetestiä ei ole tehty.
