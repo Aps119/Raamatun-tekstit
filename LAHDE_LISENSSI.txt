@@ -1,4 +1,4 @@
-RAAMATTU – ALKUTEKSTIT / VERSIO 4
+RAAMATTU – ALKUTEKSTIT / VERSIO 6
 
 Suomi: Pyhä Raamattu 1933/38, upotettu JSON-aineisto.
 Heprea: Westminster Leningrad Codex (WLC), lähdeosoite thiagobodruk/bible JSON.

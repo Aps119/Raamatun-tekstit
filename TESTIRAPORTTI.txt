@@ -1,17 +1,16 @@
-VERSIO 5 – STAATTINEN TARKISTUS
-- Suomenkielinen JSON: 66 kirjaa, 1 189 lukua, 31 149 jaetta (tarkistettu upotetusta JSON-aineistosta).
-- JavaScript: node --check läpäisty.
-- ZIP: rakennetaan ja tarkistetaan eheys.
-- Kirja- ja lukupainikevalikot lisätty.
-- Päivän sana -näkymä ja 365 päivän päiväindeksi lisätty.
-- RV1909: sovellus hakee EvanBible-palvelun julkisen JSON-latausosoitteen. Varsinaista selaimen CORS-latausta ei voitu tässä ympäristössä suorittaa; testaa ensimmäisellä käyttökerralla.
-- Heprean ja kreikan verkkolähteitä ei tässä testissä haettu, eikä iPhone-laitetestiä tehty.
-- Push-ilmoitusten lähetyspalvelinta ei ole toteutettu; 07.00 automaatti-ilmoitus vaatii erillisen palvelinratkaisun.
+VERSIO 6 – TARKISTUSRAPORTTI
 
+STAATTISESTI TARKISTETTU
+- Upotettu suomenkielinen JSON jäsentyi onnistuneesti: 66 kirjaa, 1189 lukua ja 31149 jaetta.
+- JavaScriptin syntaksitarkistus (node --check) läpäisty.
+- HTML:stä tarkistettu v6:n yksittäisen sanan haku, käännössanan vastaavuuden arvailun esto, pystyasennon dock, vaaka-asennon normaali virtaus, ulkoiset JW.org- ja Raamattu.fi-linkit sekä service worker -rekisteröinti.
+- ZIP-paketti sisältää index.html:n, sw.js:n, manifest.webmanifestin ja kuvakkeet suoraan ZIP-paketin juuritasolla.
+- Service worker -välimuistitunniste päivitetty v6:een.
 
-VERSIO 5 - TARKISTUS
-- JavaScriptin syntaksi: node --check läpäisty.
-- ZIP: unzip -t läpäisty.
-- Sanatutkimuksen API ja KJV-aineiston lataus vaativat verkkoyhteyden; ulkoisten palvelujen todellista selaintestiä ei ole tehty.
-- KR92 ja Uuden maailman käännös avataan oikeudenhaltijoiden verkkopalveluissa, eikä niiden tekstiä ole sisällytetty ZIP-pakettiin.
-- iPhone/Safari-laitetestiä ei ole tehty.
+RAJOITUKSET / EI TESTATTU
+- iPhone-laitteen Safari-testiä ei ole suoritettu tässä ympäristössä.
+- Pystyn- ja vaaka-asennon visuaalista laitetestiä ei ole suoritettu oikealla puhelimella. CSS:n media queryt ja asettelusäännöt tarkistettiin lähdekoodista.
+- ScriptureCode-, EvanBible- ja muiden ulkoisten lähteiden verkkoyhteyttä, CORS-käyttäytymistä tai vastausten rakennetta ei voitu varmistaa tässä testissä.
+- Ulkoiset linkit avautuvat palvelujen lukusivuille; kirja-/lukukohtaista syvälinkitystä ei ole vahvistettu.
+
+Tämä raportti erottaa staattiset tarkistukset oikealla laitteella ja verkkopalveluilla tehtävästä testauksesta.
