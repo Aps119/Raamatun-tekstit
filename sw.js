@@ -1,5 +1,5 @@
-/* Raamattu V10 – GitHub Pages compatible app shell */
-const CACHE_NAME = 'raamattu-app-shell-v10';
+/* Raamattu V11 – GitHub Pages compatible app shell */
+const CACHE_NAME = 'raamattu-app-shell-v11';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#111820">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="description" content="Raamatun lukeminen ja alkukielten vertailu: Pyhä Raamattu 1933/38, Reina-Valera 1909 sekä heprea ja kreikka.">
-<title>Raamattu – Alkutekstit · V10</title>
+<meta name="description" content="Raamatun lukeminen ja alkukielten vertailu: suomi, espanja, heprea ja kreikka.">
+<title>Raamattu – Alkutekstit · V11</title>
 <style>
 :root{color-scheme:dark;--bg:#101820;--panel:#17242c;--panel2:#203b42;--gold:#55d6c8;--gold2:#e1c98d;--text:#f2f6f4;--muted:#aab8c0;--line:#34515a;--soft:#203b42;--font:19px}
 *{box-sizing:border-box}
@@ -152,6 +152,19 @@ body.study-open{padding-bottom:52vh}
  .side .panel,.side .panel:nth-child(2){display:block;margin:6px 0}
 }
 
+
+/* V11 – lukutilan selkeytys */
+.book-picker{padding:10px 13px}
+.book-picker>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;margin:0;padding:4px 0;color:var(--gold2)}
+.book-picker>summary::-webkit-details-marker{display:none}
+.book-picker>summary:after{content:'＋';font:20px system-ui;color:#08c4d5}
+.book-picker[open]>summary:after{content:'−'}
+.book-picker-inner{padding-top:8px}
+.chapter-picker{margin-top:8px}
+.chapter-picker .picker-title{font-size:17px}
+.tabs{position:sticky;top:62px;z-index:8;background:#101418f2;padding:8px 0 12px;backdrop-filter:blur(12px)}
+.tab{flex:0 0 auto}
+@media(max-width:520px){.tabs{gap:5px}.tab{font-size:12px;padding:8px 11px}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -161,15 +174,15 @@ body.study-open{padding-bottom:52vh}
 </div></header>
 <main class="wrap">
 <nav class="tabs" aria-label="Päänavigaatio">
- <button class="tab active" data-tab="read">Raamattu</button>
- <button class="tab" data-tab="daily">Päivän sana</button>
- <button class="tab" data-tab="search">Haku</button>
- <button class="tab" data-tab="saved">Tallennetut</button>
- <button class="tab" data-tab="settings">Asetukset ja lähteet</button>
+ <button class="tab active" data-tab="read">Lue</button>
+ <button class="tab" data-tab="daily">Päivän kohta</button>
+ <button class="tab" data-tab="search">Sanahaku</button>
+ <button class="tab" data-tab="saved">Omat</button>
+ <button class="tab" data-tab="settings">Lisää</button>
 </nav>
 
 <section id="read">
- <div class="book-picker"><div class="picker-title">Valitse Raamatun kirja</div><div class="picker-subtitle">Vanha testamentti</div><div class="book-grid" id="oldBookGrid"></div><div class="picker-subtitle">Uusi testamentti</div><div class="book-grid" id="newBookGrid"></div></div>
+ <details class="book-picker" id="bookPickerDetails"><summary class="picker-title" id="bookPickerSummary">Valitse Raamatun kirja</summary><div class="book-picker-inner"><div class="picker-subtitle">Vanha testamentti</div><div class="book-grid" id="oldBookGrid"></div><div class="picker-subtitle">Uusi testamentti</div><div class="book-grid" id="newBookGrid"></div></div></details>
  <div class="chapter-picker"><div class="picker-title" id="chapterPickerTitle">Valitse luku</div><div class="chapter-grid" id="chapterGrid"></div></div>
  <div class="controls" style="display:none">
   <select id="book" aria-label="Raamatun kirja"></select>
@@ -699,7 +712,8 @@ async function loadDaily(){
  card.append(reflection,btn);
 }
 function renderBookPicker(){
- const make=(start,end,id)=>{const root=$(id);root.innerHTML='';for(let i=start;i<end;i++){const b=BOOKS[i],button=document.createElement('button');button.className='book-btn'+(i===bookIndex()?' active':'');button.textContent=b[0];button.onclick=()=>{$('book').value=i;fillChapters();renderBookPicker();renderChapterPicker();loadChapter()};root.append(button)}};
+ const summary=$('bookPickerSummary');if(summary)summary.textContent=`Kirja: ${currentBook()[0]} · Vaihda kirjaa`;
+ const make=(start,end,id)=>{const root=$(id);root.innerHTML='';for(let i=start;i<end;i++){const b=BOOKS[i],button=document.createElement('button');button.className='book-btn'+(i===bookIndex()?' active':'');button.textContent=b[0];button.onclick=()=>{$('book').value=i;fillChapters();renderBookPicker();renderChapterPicker();$('bookPickerDetails').open=false;loadChapter()};root.append(button)}};
  make(0,39,'oldBookGrid');make(39,66,'newBookGrid');
 }
 function renderChapterPicker(){const root=$('chapterGrid');root.innerHTML='';const count=chapterCount();$('chapterPickerTitle').textContent=`${currentBook()[0]} · valitse luku`;for(let n=1;n<=count;n++){const b=document.createElement('button');b.className='chapter-btn'+(n===+$('chapter').value?' active':'');b.textContent=n;b.onclick=()=>{$('chapter').value=n;renderChapterPicker();loadChapter()};root.append(b)}}
