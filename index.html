@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Raamatun lukeminen ja alkukielten vertailu: suomi, espanja, heprea ja kreikka.">
-<title>Raamattu – Alkutekstit · V11</title>
+<title>Raamattu – Alkutekstit · V12</title>
 <style>
 :root{color-scheme:dark;--bg:#101820;--panel:#17242c;--panel2:#203b42;--gold:#55d6c8;--gold2:#e1c98d;--text:#f2f6f4;--muted:#aab8c0;--line:#34515a;--soft:#203b42;--font:19px}
 *{box-sizing:border-box}
@@ -165,12 +165,91 @@ body.study-open{padding-bottom:52vh}
 .tabs{position:sticky;top:62px;z-index:8;background:#101418f2;padding:8px 0 12px;backdrop-filter:blur(12px)}
 .tab{flex:0 0 auto}
 @media(max-width:520px){.tabs{gap:5px}.tab{font-size:12px;padding:8px 11px}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* V12 — käyttöliittymän uudistus: tumma hiili, kulta ja turkoosi */
+:root{--bg:#0b1117;--panel:#151e27;--panel2:#1b2b35;--gold:#e8c15e;--gold2:#f3d889;--text:#f7f5ef;--muted:#b7c0c8;--line:#3a4651;--soft:#073f4b}
+body{background:radial-gradient(ellipse at 50% -10%,#233744 0,#0b1117 52%);font-family:Georgia,"Times New Roman",serif}
+header{position:relative;top:auto;overflow:hidden;padding:24px 16px 20px;border-bottom:2px solid #b68b35;background:linear-gradient(112deg,rgba(5,14,22,.98),rgba(12,30,42,.86) 55%,rgba(75,65,48,.48)),radial-gradient(ellipse at 82% 100%,#b77d42 0,transparent 34%),linear-gradient(160deg,#102b3c,#17202a 60%,#604d37);}
+header:after{content:"";position:absolute;inset:auto 0 0;height:26px;background:linear-gradient(0deg,#071018,transparent);pointer-events:none}
+.header-inner{position:relative;z-index:1;max-width:1180px}
+.mark{width:58px;height:48px;flex-basis:58px;border:0;border-radius:0;font-size:0;color:transparent;position:relative}
+.mark:before{content:"♧";font:48px Georgia,serif;color:var(--gold);transform:rotate(180deg);display:block;text-shadow:0 2px 12px #000}
+.brand strong{font:700 clamp(19px,4vw,30px) Georgia,serif;letter-spacing:0;color:var(--gold2)}
+.sub{font:italic 14px Georgia,serif;letter-spacing:.02em;color:#e5d5ad}
+#downloadAll{border-color:#b68b35;color:var(--gold2);white-space:nowrap}
+.wrap{max-width:1180px;padding:14px 16px 28px}
+.tabs{position:sticky;top:0;margin:0 -16px 14px;padding:10px 16px 12px;background:#0b1117ed;border-bottom:1px solid #33434d;z-index:12}
+.tab{border-radius:999px;padding:9px 16px;font-size:13px}
+.tab.active{background:#064451;border-color:#00c7d9;color:#fff;box-shadow:0 0 0 1px #00aebe inset}
+.language-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 14px}
+.language-choice{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 5px;text-align:center;border:1px solid #46515b;border-radius:15px;background:linear-gradient(150deg,#1a242e,#101820);font:14px/1.2 Georgia,serif;color:#f5f2e9}
+.language-choice .glyph{font:25px Georgia,serif;color:var(--gold2)}
+.language-choice.active{border:2px solid #00c9dd;background:linear-gradient(145deg,#075267,#092c39);box-shadow:0 0 16px #00bfd522}
+.book-picker,.chapter-picker{background:linear-gradient(145deg,#17222c,#101820);border:1px solid #46515b;border-radius:14px;padding:12px 14px;margin:9px 0}
+.picker-title{font:18px Georgia,serif;color:#f3e7c7}
+.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.book-btn,.chapter-btn{background:#111b24;border-color:#3b4a55;border-radius:9px}
+.book-btn.active,.chapter-btn.active{background:#064451;border-color:#00c9dd;color:#fff}
+.external-bible-links{gap:9px;margin:12px 0 15px}
+.external-bible-link{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 13px;border:1.5px solid #00c5d8;border-radius:13px;background:#101b24;color:#f7f2e5;text-align:center;text-decoration:none;font:15px/1.25 Georgia,serif}
+.external-bible-link:hover{background:#073b48}
+#prev,#next{background:#17232d;border-color:#4b5862}
+.status{font-family:system-ui,sans-serif}
+.ref{font:700 clamp(27px,5vw,42px) Georgia,serif;color:var(--gold2);margin:14px 0 3px}
+.edition{font-family:system-ui,sans-serif}
+.verse{padding:12px 9px;border-bottom:1px solid #263541;border-radius:8px}
+.verse.selected{background:#142c35;border-color:#00b9cc}
+.num{font:700 19px Georgia,serif;color:var(--gold2)}
+.script{font:clamp(20px,3vw,26px)/1.62 Georgia,"Times New Roman",serif}
+.finnish{font-size:clamp(19px,2.7vw,23px)}
+.text-label{font-family:system-ui,sans-serif;color:#9daeb8}
+.panel{background:linear-gradient(145deg,#1a2630,#101820);border:1px solid #42505b;border-radius:16px;box-shadow:0 8px 25px #0003}
+.panel h3{color:#61dce7;font-size:21px}
+.primary{background:linear-gradient(135deg,#00c4dc,#009bb5);border-color:#00c4dc;color:#04161c}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #00c9dd;outline-offset:2px}
+.side{gap:10px}
+#detail{font-family:Georgia,serif;font-size:16px;line-height:1.5}
+#wordStudy{font-size:16px;min-height:48px}
+.note{font-family:system-ui,sans-serif}
+.footer{font-family:system-ui,sans-serif}
+@media(max-width:620px){
+ .header-inner{align-items:center}.brand{gap:8px}.mark{width:46px;flex-basis:46px}.mark:before{font-size:40px}.sub{font-size:12px}
+ .language-strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .language-choice{min-height:92px;padding:7px 3px;font-size:11px;border-radius:12px;overflow-wrap:anywhere}
+ .language-choice .glyph{font-size:22px}
+ .external-bible-links{grid-template-columns:1fr 1fr}.external-bible-link{font-size:12px;min-height:56px}
+ .book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .script{font-size:21px;line-height:1.55}
+ .side{position:fixed;z-index:30;left:8px;right:8px;bottom:8px;max-height:0;overflow:auto;padding:0 12px;background:#17232df5;border:1px solid #4a5964;border-radius:22px 22px 14px 14px;box-shadow:0 -8px 35px #0008;transition:max-height .25s ease,padding .25s ease}
+ .side.dock-open{max-height:62dvh;padding:18px 12px calc(14px + env(safe-area-inset-bottom));}
+ .side:before{content:"";display:block;width:58px;height:5px;border-radius:9px;background:#75838d;margin:0 auto 10px}
+ #studyDockToggle{position:fixed;z-index:29;bottom:12px;left:50%;transform:translateX(-50%);border:1px solid #00c9dd;border-radius:999px;background:#063d4a;color:white;padding:12px 23px;box-shadow:0 4px 20px #0008;white-space:nowrap}
+ body.study-open #studyDockToggle{bottom:calc(62dvh + 15px)}
+}
+@media(min-width:621px){.language-choice{font-size:15px}.reader{grid-template-columns:minmax(0,1fr) 330px}}
+
+
+/* V13 — screenshot layout: all key controls visible, edge-to-edge responsive */
+:root{--gold:#e7bf59;--gold2:#f3d889;--cyan:#08c8dc;--bg:#0b1117}
+html,body{width:100%;min-height:100%;margin:0}body{overflow-x:hidden}
+header{width:100%;min-height:132px;padding:22px clamp(14px,3vw,34px);background:linear-gradient(90deg,rgba(4,12,19,.96),rgba(7,19,29,.72) 58%,rgba(9,18,26,.35)),radial-gradient(ellipse at 82% 100%,#b77d42 0,transparent 35%),linear-gradient(160deg,#102b3c,#17202a 60%,#604d37)}
+.header-inner,.wrap{max-width:none;width:100%;margin:0}.header-actions{display:flex;align-items:center;gap:8px}.header-actions #quickSettings{font-size:30px;color:var(--gold2);border:0;background:transparent;padding:8px}.header-inner{min-height:88px}.brand strong{text-transform:none;font-size:clamp(24px,3.3vw,42px);letter-spacing:0}.sub{font-size:clamp(13px,1.8vw,22px);letter-spacing:0}.mark{width:clamp(52px,8vw,90px);height:72px;flex-basis:clamp(52px,8vw,90px)}.mark:before{content:"▱";font-size:clamp(48px,6vw,72px)}
+.wrap{padding:clamp(12px,2vw,24px) clamp(12px,2vw,28px) 36px}.tabs{position:relative;top:auto;margin:0 0 10px;padding:4px 0 10px;background:transparent;border:0}
+.book-picker,.chapter-picker{display:none!important}.language-strip{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);margin:12px 0 16px}.language-choice{min-height:clamp(88px,11vw,142px);padding:10px 6px;font-size:clamp(14px,2vw,25px);line-height:1.18;border:2px solid #46515b;border-radius:17px}.language-choice .glyph{font-size:clamp(25px,3.2vw,42px)}.language-choice.active{border:2px solid var(--cyan)}
+.quick-controls{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(100px,.72fr) minmax(150px,1fr);gap:clamp(7px,1.2vw,14px);margin:12px 0 14px}.quick-controls select{width:100%;min-height:clamp(52px,6.3vw,74px);font:clamp(16px,2.2vw,26px) Georgia,serif;border:2px solid #4a5660;border-radius:14px;padding:8px 12px}
+.parallel-switch{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:clamp(52px,6.3vw,74px);padding:8px 14px;border:2px solid #4a5660;border-radius:14px;background:linear-gradient(145deg,#17232d,#101820);font:clamp(16px,2.1vw,25px) Georgia,serif;color:#f6f1e5;cursor:pointer}.parallel-switch input{position:absolute;opacity:0;width:1px;height:1px}.parallel-switch i{width:66px;height:36px;border-radius:30px;background:#4b5962;position:relative;flex:0 0 66px}.parallel-switch i:after{content:"";position:absolute;width:28px;height:28px;left:4px;top:4px;background:white;border-radius:50%;transition:transform .18s}.parallel-switch input:checked+i{background:#08bfd2}.parallel-switch input:checked+i:after{transform:translateX(30px)}
+.external-bible-links{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);margin:12px 0 18px}.external-bible-link{min-height:clamp(52px,6.5vw,72px);font-size:clamp(15px,2vw,24px);border:2px solid var(--cyan);border-radius:14px}
+.reader{display:block;width:100%}.read-head{align-items:center}.ref{font-size:clamp(30px,4.4vw,54px);margin:16px 0 4px}.edition{font-size:13px}.verse{padding:clamp(8px,1.1vw,14px) 10px;margin:2px 0;border-bottom:1px solid #263541}.num{font-size:clamp(19px,2.3vw,29px);min-width:clamp(26px,3.3vw,42px)}.script,.finnish{font-size:clamp(21px,3.05vw,38px);line-height:1.5}.parallel{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.side{position:fixed;z-index:35;left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;height:clamp(260px,34dvh,390px);max-height:42dvh;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:14px;padding:12px clamp(14px,3vw,36px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(145deg,#1b2731f7,#111a22fa);border:2px solid #34424c;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 32px #000b}.side:before{content:"";position:absolute;top:8px;left:calc(50% - 34px);width:68px;height:5px;border-radius:9px;background:#71808a}.side .panel{margin:8px 0 0;padding:14px 16px;background:transparent;border:0;box-shadow:none}.side .panel h3{font-size:clamp(23px,3vw,34px);color:#08c8dc;border-bottom:2px solid #08c8dc;padding-bottom:7px}#detail{font-size:clamp(15px,1.7vw,21px);line-height:1.45}#wordStudy,.side button{font-size:clamp(14px,1.5vw,19px);min-height:46px}.side .panel:nth-child(2){display:block!important}.wrap{padding-bottom:calc(clamp(260px,34dvh,390px) + 22px)}#studyDockToggle{display:none!important}
+@media(max-width:700px){header{min-height:100px;padding:12px}.header-inner{min-height:72px}.brand strong{font-size:clamp(19px,4.5vw,27px)}.sub{font-size:12px}.mark{width:42px;height:48px;flex-basis:42px}.mark:before{font-size:38px}.header-actions #quickSettings{font-size:24px;padding:4px}.tabs{gap:5px;overflow-x:auto}.tab{font-size:11px;padding:7px 10px}.language-strip{gap:5px}.language-choice{min-height:82px;padding:6px 2px;font-size:clamp(10px,2.5vw,14px);border-radius:10px}.language-choice .glyph{font-size:20px}.quick-controls{grid-template-columns:minmax(0,1.15fr) minmax(76px,.7fr) minmax(100px,.95fr);gap:5px}.quick-controls select{font-size:clamp(12px,3.2vw,17px);padding:6px;min-height:48px}.parallel-switch{font-size:clamp(11px,2.9vw,16px);padding:6px;min-height:48px;gap:4px}.parallel-switch i{width:42px;height:26px;flex-basis:42px}.parallel-switch i:after{width:20px;height:20px;top:3px;left:3px}.parallel-switch input:checked+i:after{transform:translateX(16px)}.external-bible-links{gap:5px}.external-bible-link{font-size:clamp(10px,2.6vw,14px);padding:7px 5px;min-height:48px}.parallel{grid-template-columns:1fr}.script,.finnish{font-size:clamp(19px,4.2vw,24px)}.side{grid-template-columns:minmax(0,1fr);gap:2px;height:37dvh;max-height:42dvh;min-height:230px;padding:13px 10px calc(8px + env(safe-area-inset-bottom))}.side .panel{padding:7px 8px;margin:3px 0}.side .panel h3{font-size:20px;margin-bottom:5px}#detail{font-size:14px}.side .panel:nth-child(2){display:none!important}.wrap{padding-bottom:calc(37dvh + 24px)}}
+@media(max-width:700px) and (orientation:landscape){header{min-height:76px;padding:6px 12px}.header-inner{min-height:60px}.mark{height:44px}.brand strong{font-size:clamp(17px,3.6vw,25px)}.sub{font-size:11px}.tabs{padding:2px 0 5px;margin-bottom:4px}.language-strip{margin:5px 0 7px}.language-choice{min-height:60px;font-size:clamp(10px,1.8vw,15px)}.language-choice .glyph{font-size:18px}.quick-controls{margin:5px 0 7px}.quick-controls select,.parallel-switch{min-height:42px}.external-bible-links{margin:5px 0 8px}.external-bible-link{min-height:40px}.row{display:none}.ref{font-size:25px;margin:6px 0}.script,.finnish{font-size:clamp(17px,2.5vw,24px)}.side{height:34dvh;max-height:38dvh;min-height:150px;grid-template-columns:minmax(0,1.5fr) minmax(190px,1fr);padding:8px 12px}.side .panel:nth-child(2){display:block!important}.side .panel h3{font-size:18px}#detail{font-size:13px}.wrap{padding-bottom:calc(34dvh + 10px)}}
+
 </style>
 </head>
 <body>
 <header><div class="header-inner">
- <div class="brand"><div class="mark">א</div><div><strong>RAAMATTU · ALKUTEKSTIT</strong><div class="sub">SUOMI · ESPAÑOL · ALKUTEKSTIT</div></div></div>
- <button class="ghost" id="downloadAll" title="Tallenna kaikki tekstit offline-käyttöön">↓ Offline</button>
+ <div class="brand"><div class="mark">א</div><div><strong>Raamattu – Alkutekstit</strong><div class="sub">Sanan totuus kaikkien ulottuvilla</div></div></div>
+ <div class="header-actions"><button class="ghost" id="downloadAll" title="Tallenna kaikki tekstit offline-käyttöön">↓ Offline</button><button class="ghost" id="quickSettings" aria-label="Asetukset" title="Asetukset">⚙</button></div>
 </div></header>
 <main class="wrap">
 <nav class="tabs" aria-label="Päänavigaatio">
@@ -181,13 +260,22 @@ body.study-open{padding-bottom:52vh}
  <button class="tab" data-tab="settings">Lisää</button>
 </nav>
 
+<button id="studyDockToggle" type="button">Jakeen tutkiminen</button>
 <section id="read">
+ <div class="language-strip" aria-label="Tekstilaitokset ja alkukielet">
+  <button class="language-choice active" type="button" data-version="fi38"><span class="glyph">✝</span><span>Suomi<br>1933/38</span></button>
+  <button class="language-choice" type="button" data-version="rv1909"><span class="glyph">🇪🇸</span><span>Español<br>RV1909</span></button>
+  <button class="language-choice" type="button" data-version="wlc"><span class="glyph">א</span><span>Heprea /<br>Aramea</span></button>
+  <button class="language-choice" type="button" data-version="tr"><span class="glyph">α</span><span>Kreikka<br>TR 1894</span></button>
+  <button class="language-choice" type="button" data-version="kjv"><span class="glyph">♛</span><span>English<br>KJV</span></button>
+ </div>
  <details class="book-picker" id="bookPickerDetails"><summary class="picker-title" id="bookPickerSummary">Valitse Raamatun kirja</summary><div class="book-picker-inner"><div class="picker-subtitle">Vanha testamentti</div><div class="book-grid" id="oldBookGrid"></div><div class="picker-subtitle">Uusi testamentti</div><div class="book-grid" id="newBookGrid"></div></div></details>
  <div class="chapter-picker"><div class="picker-title" id="chapterPickerTitle">Valitse luku</div><div class="chapter-grid" id="chapterGrid"></div></div>
- <div class="controls" style="display:none">
+ <div class="controls quick-controls">
   <select id="book" aria-label="Raamatun kirja"></select>
   <select id="chapter" aria-label="Luku"></select>
-  <button class="primary" id="openChapter">Avaa luku</button>
+  <label class="parallel-switch" for="quickParallel"><span>▣ Rinnakkain</span><input id="quickParallel" type="checkbox" checked><i aria-hidden="true"></i></label>
+  <button class="primary" id="openChapter" hidden>Avaa luku</button>
  </div>
  <div class="external-bible-links" aria-label="Ulkoiset raamatunkäännökset">
   <a class="external-bible-link" href="https://www.jw.org/fi/kirjasto/raamattu/" target="_blank" rel="noopener">JW.org · Uuden maailman käännös ↗</a>
@@ -733,6 +821,7 @@ $('bookmarkChapter').onclick=()=>{const key=`${currentBook()[0]} ${$('chapter').
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['read','daily','search','saved','settings'].forEach(id=>$(id).classList.toggle('hide',id!==t.dataset.tab));if(t.dataset.tab==='saved')renderSaved();if(t.dataset.tab==='daily')loadDaily()});
 $('fontSize').onchange=()=>document.documentElement.style.setProperty('--font',$('fontSize').value+'px');
 $('layout').onchange=()=>{document.querySelectorAll('.parallel').forEach(p=>p.style.gridTemplateColumns=$('layout').value==='stacked'?'1fr':'')};
+const quickParallel=$('quickParallel'); if(quickParallel){quickParallel.checked=$('layout').value==='parallel';quickParallel.addEventListener('change',()=>{$('layout').value=quickParallel.checked?'parallel':'stacked';$('layout').dispatchEvent(new Event('change'))});$('layout').addEventListener('change',()=>{quickParallel.checked=$('layout').value==='parallel'});}
 $('finnishMode').onchange=()=>renderChapter();
 async function downloadAll(){
  $('offlineStatus').textContent='Tallennetaan tekstiaineistoja laitteen offline-käyttöön…';status('Ladataan tekstiaineistoja…');setProgress(0);
@@ -832,8 +921,16 @@ window.addEventListener('orientationchange',()=>{
  }
 });
 
+document.getElementById('quickSettings')?.addEventListener('click',()=>document.querySelector('[data-tab="settings"]')?.click());
 document.getElementById('studyDockToggle')?.addEventListener('click',()=>{const side=document.querySelector('.side');side.classList.toggle('dock-open');document.body.classList.toggle('study-open',side.classList.contains('dock-open'));document.getElementById('studyDockToggle').textContent=side.classList.contains('dock-open')?'Sulje tutkiminen':'Jakeen tutkiminen'});
 
 document.getElementById('versionChoice')?.addEventListener('change',e=>{const info=document.getElementById('versionInfo');const messages={fi38:'Pyhä Raamattu 1933/38 on sovelluksessa mukana.',rv1909:'Reina-Valera 1909 haetaan erillisestä aineistolähteestä verkkoyhteydellä.',kjv:'King James Version voidaan ladata erilliseksi rinnakkaistekstiksi. Aineistolähde ja tekstin käyttöehdot tarkistetaan ennen jakelua.',wlc:'WLC on Vanhan testamentin heprealainen/aramealainen alkuteksti.',tr:'Textus Receptus 1894 on Uuden testamentin kreikankielinen alkuteksti.',kr92:'Kirkkoraamattu 1992: tuo oma käyttöoikeuden mukainen JSON-tiedosto.',nwt:'Uuden maailman käännös: avataan erillisenä lukupalveluna; koko tekstiä ei kopioida sovellukseen.'};if(info){info.textContent=messages[e.target.value]||'';if(e.target.value==='kr92'||e.target.value==='nwt'){const a=document.createElement('a');a.href=e.target.value==='kr92'?'https://www.raamattu.fi/raamattu-1992':'https://www.jw.org/fi/kirjasto/raamattu/';a.target='_blank';a.rel='noopener';a.textContent=e.target.value==='kr92'?'Avaa Kirkkoraamattu 1992 verkossa':'Avaa Uuden maailman käännös verkossa';a.style.display='block';a.style.marginTop='8px';a.style.color='var(--gold2)';info.append(document.createElement('br'),a);}}activeTranslation=e.target.value==='kjv'?'kjv':'fi38';if(e.target.value==='kjv'){loadDataset('kjv').then(()=>renderChapter()).catch(err=>{if(info)info.textContent='KJV-aineiston lataus epäonnistui: '+err.message;});}else if(['fi38','rv1909','wlc','tr'].includes(e.target.value)){renderChapter();}});
+
+// V12 language shortcuts reuse the existing version selector and its established loader.
+document.querySelectorAll('.language-choice').forEach(button=>button.addEventListener('click',()=>{
+ const choice=button.dataset.version;const selector=document.getElementById('versionChoice');
+ if(selector){selector.value=choice;selector.dispatchEvent(new Event('change',{bubbles:true}));}
+ document.querySelectorAll('.language-choice').forEach(x=>x.classList.toggle('active',x===button));
+}));
 </script>
 </body></html>

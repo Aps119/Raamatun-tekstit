@@ -1,4 +1,4 @@
-RAAMATTU – ALKUTEKSTIT V11 / GITHUB PAGES
+RAAMATTU – ALKUTEKSTIT V12 / GITHUB PAGES
 
 Tämä kansio on julkaisuvalmis staattinen verkkosovelluspaketti GitHub Pagesia varten.
 
