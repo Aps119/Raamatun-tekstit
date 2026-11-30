@@ -1,0 +1,8 @@
+RAAMATTU – ALKUTEKSTIT · V14
+
+Käyttö: pura ZIP kokonaan samaan kansioon ja avaa index.html selaimessa.
+Asennettava PWA: julkaise koko kansion sisältö HTTPS-palvelimelle (esim. GitHub Pages) ja avaa sivu puhelimen selaimessa.
+
+Tähän versioon on yhdistetty uusi tumma, kulta-turkoosi ulkoasu ja toimitettu maisemakuva otsakealueeseen. Alkuperäinen mallikuva on mukana tiedostona design-reference.png.
+
+Huomio: Raamatun osa-aineisto on upotettu HTML-tiedostoon. Osa alkukielisistä ja muista käännösaineistoista ladataan sovelluksen toiminnallisuuden mukaisesti verkosta; siksi kaikkia aineistoja ei voi luvata offline-käyttöön ilman erillistä latausta.
